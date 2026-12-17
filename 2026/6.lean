@@ -59,25 +59,31 @@ def monoid : Monoid₁ where
 
   η := Mn.ret
 
-  μ_nat := by
-    intro A B f y
-    dsimp [T]
-    conv =>
-      congr
-      . erw [Mn.bind_assoc]
-        conv =>
-          pattern (fun x => _)
-          ext x
-          erw [Mn.left_id]
-          simp
-      . dsimp [T]
-        erw [Mn.bind_assoc]
-        simp
+  -- after some AI assisted shuffling
+  μ_nat := by simp [T, Mn.bind_assoc, Mn.left_id]
 
-  η_nat := by
-    intro A B f a
-    dsimp [T]
-    apply Mn.left_id
+  -- μ_nat := by
+  --   intro A B f y
+  --   dsimp [T]
+  --   conv =>
+  --     congr
+  --     . erw [Mn.bind_assoc]
+  --       conv =>
+  --         pattern (fun x => _)
+  --         ext x
+  --         erw [Mn.left_id]
+  --         simp
+  --     . dsimp [T]
+  --       erw [Mn.bind_assoc]
+  --       simp
+
+
+  η_nat := fun f a => Mn.left_id a (Mn.ret ∘ f)
+
+  -- η_nat := by
+  --   intro A B f a
+  --   dsimp [T]
+  --   apply Mn.left_id
 
   assoc := by
     simp [T] at *
